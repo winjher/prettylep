@@ -1,8 +1,4 @@
-
 import streamlit as st
-
-
-
 import numpy as np
 import pandas as pd
 from PIL import Image
@@ -11,14 +7,6 @@ import datetime
 import tensorflow as tf
 from io import BytesIO
 import plotly.express as px
-
-
-
-
-
-
-
-
 
 # --- Assuming these modules exist in your project structure ---
 from Data.butterfly_species_info import BUTTERFLY_SPECIES_INFO, LIFESTAGES_INFO, PUPAE_DEFECTS_INFO, LARVAL_DISEASES_INFO, SPECIES_HOST_PLANTS
@@ -57,19 +45,9 @@ def load_from_csv(filename):
         return pd.DataFrame()
 # --- Main Application Class ---
 
-
-
-
-
-
-
 class ButterflyApp:
     def __init__(self):
         st.set_page_config(page_title="AI Butterfly Classification", page_icon="🦋", layout="wide")
-
-
-
-
         self._initialize_session_state()
         self._models = self._load_all_models()
         self._class_info = self._get_class_info()
@@ -94,9 +72,6 @@ class ButterflyApp:
 
     def _get_class_info(self):
         """Returns class names and information for all models from data files."""
-
-
-
 
         return {
             'butterfly_species_info': BUTTERFLY_SPECIES_INFO,
@@ -131,9 +106,6 @@ class ButterflyApp:
         st.session_state.analysis_type = st.selectbox("Analysis Type", [
             "Complete Analysis (All Models)", "Species Identification", "Lifecycle Stage",
             "Larval Disease Detection", "Pupae Defect Analysis", "Larval Stages"
-
-
-
         ])
         
         upload_option = st.radio("Image Source", ["Upload File", "Camera Capture"])
@@ -142,7 +114,6 @@ class ButterflyApp:
             uploaded_file = st.file_uploader(
                 "Upload Butterfly Image", type=["jpg", "jpeg", "png"],
                 help="Upload a clear image of the butterfly/larva/pupa for analysis"
-
             )
             if uploaded_file:
                 st.session_state.image = Image.open(uploaded_file)
@@ -205,9 +176,6 @@ class ButterflyApp:
                         "confidence": species_result['score'] / 100,
                         "top_3": [{"class": pred['class_name'], "confidence": pred['score'] / 100} for pred in species_result['top_predictions']],
                         "details": species_result
-
-
-
                     }
             
             if analysis_type in ["Complete Analysis (All Models)", "Lifecycle Stage"]:
@@ -215,8 +183,6 @@ class ButterflyApp:
                 stage_result = self._classify_image(
                     img_buffer, self._models['lifestages_model'], 
                     self._class_info['lifestages_names'], self._class_info['lifestages_info']
-
-
                 )
                 if stage_result:
                     results["lifecycle"] = {
@@ -231,8 +197,6 @@ class ButterflyApp:
                 disease_result = self._classify_image(
                     img_buffer, self._models['larvaldiseases_model'], 
                     self._class_info['larvaldiseases_names'], self._class_info['larvaldiseases_info']
-
-
                 )
                 if disease_result:
                     results["diseases"] = {
@@ -247,8 +211,6 @@ class ButterflyApp:
                 defect_result = self._classify_image(
                     img_buffer, self._models['pupaedefects_model'], 
                     self._class_info['pupaedefects_names'], self._class_info['pupaedefects_info']
-
-
                 )
                 if defect_result:
                     results["defects"] = {
@@ -320,11 +282,6 @@ class ButterflyApp:
                 return {"class_name": "Unknown Class", "score": 0.0, "index": predicted_class_index, "top_predictions": []}
         except Exception as e:
             st.error(f"Error during image classification: {e}")
-
-
-
-
-
             return None
 
     def _display_results(self, results):
@@ -430,7 +387,6 @@ class ButterflyApp:
                 st.write("**Recommendations:**")
                 for rec in recommendations:
                     st.write(f"• {rec}")
-                
 
     def _calculate_health_score_and_grade(self, classification_result, classifier_type):
         """Calculate health score and quality grade based on classification results."""
@@ -466,9 +422,6 @@ class ButterflyApp:
                 recommendations.append(rec_info.get('treatment_info','symptoms','mortality_rate','prevention'))
             
         # Recommendations for Pupae Defects
-
-
-
 
         elif classifier_type == "Pupae Defects":
             rec_info = PUPAE_DEFECTS_INFO.get(class_name, {})
