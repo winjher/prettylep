@@ -58,7 +58,7 @@ class ButterflyApp:
         if 'image' not in st.session_state:
             st.session_state.image = None
         if 'analysis_type' not in st.session_state:
-@@ -64,271 +72,262 @@ def _initialize_session_state(self):
+    def _initialize_session_state(self):
             st.session_state.username = "Guest User"
 
     def _load_all_models(self):
