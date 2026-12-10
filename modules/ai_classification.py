@@ -15,7 +15,6 @@ from Data.butterfly_species_info import (
     LIFESTAGES_INFO,
     PUPAE_DEFECTS_INFO,
     LARVAL_DISEASES_INFO,
-    LARVAL_STAGES_INFO,
 )
 
 # Optional: only exists if you add it to your data file
