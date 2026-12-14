@@ -1,3 +1,17 @@
+```bash
+cd butterfly-api
+git init
+git lfs install
+git lfs track "*.keras"
+git add .gitattributes
+git add .
+git commit -m "Butterfly CNN API"
+git branch -M main
+git remote add origin https://github.com/winjher/butterfly-api.git
+git push -u origin main
+```
+
+
 #PRETTYLEP
 "Species Identified"
 "Life Stages Classified"
